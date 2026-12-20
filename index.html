@@ -1,0 +1,494 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Books World</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#fff8ef;color:#29213c}
+header{background:linear-gradient(120deg,#38205f,#9254ae);color:white;padding:25px;text-align:center}
+header h1{font-size:38px;margin:5px}
+nav{background:#26183f;padding:15px;text-align:center}
+nav a{color:white;text-decoration:none;margin:10px;font-weight:bold;display:inline-block}
+nav a:hover{color:#ffce70}
+.hero{text-align:center;padding:45px 15px;background:#f0e5ff}
+.hero h2{font-size:32px;color:#56318d}
+button{background:#7041a5;color:white;border:0;padding:10px 16px;border-radius:7px;cursor:pointer}
+button:hover{background:#4c287e}
+section{padding:25px 5%}
+h2{text-align:center;color:#613d91}
+.search{text-align:center;margin:20px}
+input,select,textarea{padding:11px;margin:6px;border:1px solid #ccc;border-radius:6px}
+.grid,.story-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px}
+.card,.story-card{background:white;border-radius:12px;padding:15px;text-align:center;box-shadow:0 3px 12px #0002}
+.cover{height:160px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:white;font-size:23px;font-weight:bold;padding:15px;background:linear-gradient(135deg,#65439a,#d17b9b)}
+.cover.green{background:linear-gradient(135deg,#175b48,#9bbd72)}
+.cover.orange{background:linear-gradient(135deg,#a34e28,#edb65c)}
+.cover.blue{background:linear-gradient(135deg,#24518a,#70b9d4)}
+.price{font-size:20px;color:#178052;font-weight:bold}
+.panel{background:white;padding:20px;border-radius:12px;margin:15px auto;max-width:750px;box-shadow:0 3px 12px #0001}
+.panel input,.panel select,.panel textarea{width:95%}
+footer{background:#26183f;color:white;text-align:center;padding:25px}
+.story{background:#f4eaff;padding:22px;border-radius:12px;line-height:1.7}
+.story-card{padding:20px}
+.story-card h3{color:#7041a5}
+.story-card p{line-height:1.6}
+.story-icon{font-size:55px}
+.story-content{display:none;background:#f4eaff;padding:15px;border-radius:10px;margin-top:15px;line-height:1.8;text-align:left}
+.story-content.show{display:block}
+audio{width:100%;margin-top:10px}
+a{color:#7041a5}
+@media(max-width:600px){nav a{margin:7px}.hero h2{font-size:25px}}
+</style>
+</head>
+<body>
+
+<header>
+<h1>📚 BOOKS WORLD</h1>
+<p>Read • Buy • Sell • Exchange • Listen</p>
+<p>Your Favourite Online Book Community</p>
+</header>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#books">Books</a>
+<a href="#stories">Story Books</a>
+<a href="#audio">Audio Books</a>
+<a href="#sell">Sell Books</a>
+<a href="#account">Register / Login</a>
+</nav>
+
+<div class="hero" id="home">
+<h2>Welcome to Books World!</h2>
+<p>Discover interesting books, share knowledge and exchange books with friends.</p>
+<p>📖 Every Book Has a New Story!</p>
+<button onclick="document.getElementById('books').scrollIntoView()">Explore Books</button>
+</div>
+
+<section id="books">
+<h2>🌟 Explore Our Books Collection</h2>
+<div class="search">
+<input id="search" placeholder="Search your favourite book..." oninput="searchBooks()">
+</div>
+<div class="grid" id="bookList">
+
+<div class="card">
+<div class="cover">HOW TO TREAT HIM</div>
+<h3>How to Treat Him</h3>
+<p>Learn about understanding, kindness, trust, emotional support and communication in relationships.</p>
+<div class="price">₹180</div><p>📍 Kadapa</p>
+<button onclick="contact('How to Treat Him')">Contact Seller</button>
+</div>
+
+<div class="card">
+<div class="cover">HOW TO TREAT HER</div>
+<h3>How to Treat Her</h3>
+<p>Explore healthy relationships, mutual respect, understanding, care and effective communication.</p>
+<div class="price">₹180</div><p>📍 Anantapur</p>
+<button onclick="contact('How to Treat Her')">Contact Seller</button>
+</div>
+
+<div class="card">
+<div class="cover green">ONE MINUTE MANAGER</div>
+<h3>The One Minute Manager</h3>
+<p>Discover simple management lessons, goal setting, positive feedback and leadership skills.</p>
+<div class="price">₹220</div><p>📍 Kadapa</p>
+<button onclick="contact('One Minute Manager')">Contact Seller</button>
+</div>
+
+<div class="card">
+<div class="cover orange">POSITIVE ATTITUDE</div>
+<h3>Positive Attitude</h3>
+<p>Develop confidence, optimism, motivation and a positive approach to everyday challenges.</p>
+<div class="price">₹150</div><p>📍 Kurnool</p>
+<button onclick="contact('Positive Attitude')">Contact Seller</button>
+</div>
+
+<div class="card">
+<div class="cover green">LAZINESS</div>
+<h3>Laziness</h3>
+<p>Learn how to overcome procrastination, build good habits and manage your time effectively.</p>
+<div class="price">₹120</div><p>📍 Kadapa</p>
+<button onclick="contact('Laziness')">Contact Seller</button>
+</div>
+
+<div class="card">
+<div class="cover blue">CHILDREN STORIES</div>
+<h3>Children's Story Books</h3>
+<p>Enjoy colourful stories, funny characters, bedtime adventures and valuable moral lessons.</p>
+<div class="price">₹100</div><p>📍 Anantapur</p>
+<button onclick="contact('Children Stories')">Contact Seller</button>
+</div>
+
+<div class="card">
+<div class="cover orange">DRAWING BOOK</div>
+<h3>Drawing & Colouring</h3>
+<p>Creative drawing, sketching, colouring activities and fun exercises for children.</p>
+<div class="price">₹90</div><p>📍 Kadapa</p>
+<button onclick="contact('Drawing Book')">Contact Seller</button>
+</div>
+
+<div class="card">
+<div class="cover blue">PYTHON PROGRAMMING</div>
+<h3>Python Programming</h3>
+<p>Learn Python programming, variables, loops, functions, data structures and practical projects.</p>
+<div class="price">₹250</div><p>📍 Kurnool</p>
+<button onclick="contact('Python Programming')">Contact Seller</button>
+</div>
+
+<div class="card">
+<div class="cover">DATA STRUCTURES</div>
+<h3>Data Structures</h3>
+<p>Understand arrays, stacks, queues, linked lists, trees, graphs and algorithms.</p>
+<div class="price">₹300</div><p>📍 Kadapa</p>
+<button onclick="contact('Data Structures')">Contact Seller</button>
+</div>
+
+<div class="card">
+<div class="cover green">DATABASE SYSTEMS</div>
+<h3>DBMS</h3>
+<p>Learn SQL, database design, normalization, keys and database transactions.</p>
+<div class="price">₹280</div><p>📍 Anantapur</p>
+<button onclick="contact('DBMS')">Contact Seller</button>
+</div>
+
+<div class="card">
+<div class="cover blue">COMPUTER NETWORKS</div>
+<h3>Computer Networks</h3>
+<p>Explore network protocols, routing, IP addresses and communication systems.</p>
+<div class="price">₹260</div><p>📍 Kadapa</p>
+<button onclick="contact('Computer Networks')">Contact Seller</button>
+</div>
+
+<div class="card">
+<div class="cover">AI & MACHINE LEARNING</div>
+<h3>AI & Machine Learning</h3>
+<p>Discover artificial intelligence, machine learning algorithms and real-world applications.</p>
+<div class="price">₹350</div><p>📍 Kurnool</p>
+<button onclick="contact('AI and Machine Learning')">Contact Seller</button>
+</div>
+
+</div>
+</section>
+
+<section id="stories">
+<h2>📚 Amazing Story Books Collection</h2>
+<p style="text-align:center">Discover beautiful stories, adventures and moral lessons!</p>
+<div class="story-grid">
+
+<div class="story-card">
+<div class="story-icon">🦁</div>
+<h3>The Lion and the Mouse</h3>
+<p><b>Category:</b> Moral Story</p>
+<p>A small mouse helps a mighty lion and teaches us that even small friends can make a big difference.</p>
+<p><b>Lesson:</b> Kindness is never wasted.</p>
+<button onclick="readStory('lion')">Read Full Story</button>
+<div class="story-content" id="lion">
+<h3>The Lion and the Mouse 🦁</h3>
+<p>Once upon a time, a lion was sleeping peacefully in a forest. A little mouse accidentally ran over his body and woke him up.</p>
+<p>The angry lion caught the mouse. The mouse begged, "Please let me go. One day I may help you!" The lion laughed but released him.</p>
+<p>A few days later, the lion was trapped in a hunter's net. Hearing his roar, the mouse came running. It quickly chewed the ropes and freed the lion.</p>
+<p>The lion thanked the little mouse for saving his life.</p>
+<strong>Moral: Even a small friend can be a great help.</strong>
+</div>
+</div>
+
+<div class="story-card">
+<div class="story-icon">🐢</div>
+<h3>The Tortoise and the Hare</h3>
+<p><b>Category:</b> Children's Story</p>
+<p>A slow tortoise challenges a fast rabbit to a race and proves that patience and consistency matter.</p>
+<p><b>Lesson:</b> Slow and steady wins the race.</p>
+<button onclick="readStory('tortoise')">Read Full Story</button>
+<div class="story-content" id="tortoise">
+<h3>The Tortoise and the Hare 🐢</h3>
+<p>Once there lived a proud hare who always laughed at a slow tortoise.</p>
+<p>One day, the tortoise challenged the hare to a race. The hare laughed and quickly ran ahead.</p>
+<p>Feeling confident, the hare decided to take a nap under a tree. Meanwhile, the tortoise continued walking slowly without stopping.</p>
+<p>When the hare woke up, he saw that the tortoise had already reached the finish line!</p>
+<strong>Moral: Consistency and hard work lead to success.</strong>
+</div>
+</div>
+
+<div class="story-card">
+<div class="story-icon">🐜</div>
+<h3>The Ant and the Grasshopper</h3>
+<p><b>Category:</b> Moral Story</p>
+<p>An ant works hard during summer while a grasshopper spends his time playing.</p>
+<p><b>Lesson:</b> Always prepare for the future.</p>
+<button onclick="readStory('ant')">Read Full Story</button>
+<div class="story-content" id="ant">
+<h3>The Ant and the Grasshopper 🐜</h3>
+<p>During summer, a hardworking ant collected food and stored it for winter.</p>
+<p>A grasshopper spent the entire summer singing and playing. He laughed at the ant for working so hard.</p>
+<p>When winter arrived, food became difficult to find. The grasshopper was hungry and cold.</p>
+<p>He understood the importance of planning and hard work.</p>
+<strong>Moral: Work today to enjoy a better tomorrow.</strong>
+</div>
+</div>
+
+<div class="story-card">
+<div class="story-icon">🌳</div>
+<h3>The Giving Tree</h3>
+<p><b>Category:</b> Friendship Story</p>
+<p>A beautiful story about a tree that gives everything it can to make a child happy.</p>
+<p><b>Lesson:</b> Love and generosity are valuable.</p>
+<button onclick="readStory('tree')">Read Full Story</button>
+<div class="story-content" id="tree">
+<h3>The Giving Tree 🌳</h3>
+<p>Once there was a beautiful tree in a garden. A little boy loved playing under its branches.</p>
+<p>As the boy grew older, he visited the tree whenever he needed something. The tree happily offered its fruits, branches and shade.</p>
+<p>Years passed, and the boy became an old man. The tree was no longer full of leaves, but it still offered a peaceful place to rest.</p>
+<p>The old man sat beside the tree and felt thankful for all the memories.</p>
+<strong>Moral: Giving and caring make life beautiful.</strong>
+</div>
+</div>
+
+<div class="story-card">
+<div class="story-icon">✨</div>
+<h3>The Magic Pencil</h3>
+<p><b>Category:</b> Fantasy Story</p>
+<p>A young girl discovers a magical pencil that brings her drawings to life.</p>
+<p><b>Lesson:</b> Creativity can make wonderful things happen.</p>
+<button onclick="readStory('pencil')">Read Full Story</button>
+<div class="story-content" id="pencil">
+<h3>The Magic Pencil ✨</h3>
+<p>One day, a little girl named Riya found a shining pencil near an old tree.</p>
+<p>She drew a beautiful butterfly. To her surprise, the butterfly came alive and flew around her!</p>
+<p>She drew flowers for her garden and colourful birds for the trees. Soon, her village became a beautiful place.</p>
+<p>Riya used her magical pencil to bring happiness to everyone.</p>
+<strong>Moral: Use your creativity to spread happiness.</strong>
+</div>
+</div>
+
+<div class="story-card">
+<div class="story-icon">🐘</div>
+<h3>The Kind Elephant</h3>
+<p><b>Category:</b> Animal Story</p>
+<p>A friendly elephant helps animals during a difficult time in the forest.</p>
+<p><b>Lesson:</b> Help others whenever you can.</p>
+<button onclick="readStory('elephant')">Read Full Story</button>
+<div class="story-content" id="elephant">
+<h3>The Kind Elephant 🐘</h3>
+<p>In a green forest lived a kind elephant named Gajju. He always helped other animals.</p>
+<p>One summer, a small pond in the forest became dry. The animals were worried because they could not find water.</p>
+<p>Gajju remembered a stream near the hills. He guided all the animals to the stream and helped the smaller animals cross the rocky path.</p>
+<p>All the animals thanked Gajju and promised to help one another.</p>
+<strong>Moral: Helping others makes everyone stronger.</strong>
+</div>
+</div>
+
+<div class="story-card">
+<div class="story-icon">⭐</div>
+<h3>The Little Star</h3>
+<p><b>Category:</b> Bedtime Story</p>
+<p>A little star feels too small to shine until it discovers its special purpose.</p>
+<p><b>Lesson:</b> Everyone is special in their own way.</p>
+<button onclick="readStory('star')">Read Full Story</button>
+<div class="story-content" id="star">
+<h3>The Little Star ⭐</h3>
+<p>High above the clouds lived a tiny star. It thought it was too small to shine brightly.</p>
+<p>One night, a little child looked at the sky and felt happy when she saw the tiny star twinkling.</p>
+<p>The star realised that even its small light could bring happiness to someone.</p>
+<p>From that day, it shone proudly every night.</p>
+<strong>Moral: Never underestimate your value.</strong>
+</div>
+</div>
+
+<div class="story-card">
+<div class="story-icon">🎨</div>
+<h3>The Colourful World</h3>
+<p><b>Category:</b> Creative Story</p>
+<p>A child uses colours and imagination to turn a dull village into a happy place.</p>
+<p><b>Lesson:</b> Creativity brings joy to life.</p>
+<button onclick="readStory('colour')">Read Full Story</button>
+<div class="story-content" id="colour">
+<h3>The Colourful World 🎨</h3>
+<p>There was once a village where everything looked dull and grey.</p>
+<p>A little boy named Arun loved drawing. He decided to paint beautiful flowers, birds and rainbows on the village walls.</p>
+<p>His friends joined him. Together they painted the school, the park and the village garden.</p>
+<p>The villagers smiled when they saw their colourful surroundings.</p>
+<strong>Moral: Teamwork and creativity make the world beautiful.</strong>
+</div>
+</div>
+
+</div>
+</section>
+
+<section>
+<h2>📖 Interesting Book Story</h2>
+<div class="story">
+<h3>The Magic of Reading</h3>
+<p>One day, a student discovered an old book in a library. Every page introduced a new idea, a new adventure and a new lesson. The student shared the book with friends. Soon, everyone started reading and exchanging books. They learned that sharing knowledge makes a community stronger.</p>
+<strong>Books World: Read a Book, Share a Story!</strong>
+</div>
+</section>
+
+<section id="audio">
+<h2>🎧 Audio Books & Listening Corner</h2>
+<div class="grid">
+<div class="card">
+<h3>One Minute Manager</h3>
+<p>Management and leadership audio.</p>
+<a target="_blank" href="https://www.youtube.com/results?search_query=one+minute+manager+audiobook">Listen on YouTube</a>
+</div>
+<div class="card">
+<h3>Positive Attitude</h3>
+<p>Motivational audio and inspiring lessons.</p>
+<a target="_blank" href="https://www.youtube.com/results?search_query=positive+attitude+audiobook">Listen on YouTube</a>
+</div>
+<div class="card">
+<h3>Children's Stories</h3>
+<p>Fun stories for young readers.</p>
+<a target="_blank" href="https://www.youtube.com/results?search_query=children+stories+audio">Listen on YouTube</a>
+</div>
+<div class="card">
+<h3>Moral Stories</h3>
+<p>Listen to interesting moral stories.</p>
+<a target="_blank" href="https://www.youtube.com/results?search_query=english+moral+stories+audio">Listen on YouTube</a>
+</div>
+</div>
+<div class="panel">
+<h3>Upload Your Audio Book</h3>
+<input type="file" id="audioFile" accept="audio/*">
+<audio id="player" controls></audio>
+<p>Audio preview works on your device. Publishing for everyone requires server storage.</p>
+</div>
+</section>
+
+<section id="sell">
+<h2>🤝 Sell or Exchange Your Book</h2>
+<div class="panel">
+<form id="sellForm">
+<input id="bookName" placeholder="Book Name" required>
+<input id="author" placeholder="Author Name">
+<select id="type">
+<option>Sell</option>
+<option>Exchange</option>
+<option>Free</option>
+</select>
+<input id="cost" type="number" placeholder="Book Cost ₹" min="0">
+<input id="location" placeholder="Location" required>
+<input id="phone" placeholder="Contact Number" required>
+<textarea id="description" placeholder="Book Description"></textarea>
+<button type="submit">Add Book</button>
+</form>
+</div>
+<div class="grid" id="newBooks"></div>
+</section>
+
+<section id="account">
+<h2>👤 User Registration & Login</h2>
+<div class="panel">
+<h3>Create Account</h3>
+<form id="register">
+<input id="username" placeholder="User Name" required>
+<input id="regphone" placeholder="Phone Number" required>
+<input id="email" type="email" placeholder="Email ID" required>
+<input id="password" type="password" placeholder="Password" required>
+<button type="submit">Register</button>
+</form>
+<hr>
+<h3>User Login</h3>
+<form id="login">
+<input id="loginid" placeholder="Phone Number or Email" required>
+<input id="loginpass" type="password" placeholder="Password" required>
+<button type="submit">Login</button>
+</form>
+<p id="status">Not logged in</p>
+</div>
+</section>
+
+<footer>
+<h2>📚 BOOKS WORLD</h2>
+<p>Read More | Share More | Grow More</p>
+<p>Buy • Sell • Exchange • Listen</p>
+<p>Serving book lovers around Kadapa, Kurnool and Anantapur.</p>
+</footer>
+
+<script>
+function contact(book){
+alert("You selected: "+book+
+"\nContact the seller using the number shown in the listing.");
+}
+
+function searchBooks(){
+let value=document.getElementById("search").value.toLowerCase();
+let cards=document.querySelectorAll("#bookList .card");
+cards.forEach(card=>{
+card.style.display=card.innerText.toLowerCase().includes(value)?"block":"none";
+});
+}
+
+function readStory(id){
+let story=document.getElementById(id);
+story.classList.toggle("show");
+if(story.classList.contains("show")){
+story.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+}
+
+document.getElementById("sellForm").addEventListener("submit",function(e){
+e.preventDefault();
+let name=document.getElementById("bookName").value;
+let author=document.getElementById("author").value;
+let type=document.getElementById("type").value;
+let cost=document.getElementById("cost").value || "0";
+let location=document.getElementById("location").value;
+let phone=document.getElementById("phone").value;
+let description=document.getElementById("description").value;
+
+let card=document.createElement("div");
+card.className="card";
+let title=document.createElement("h3");
+title.textContent=name;
+let details=document.createElement("p");
+details.textContent="By "+author+" | "+type+" | ₹"+cost+" | "+location;
+let desc=document.createElement("p");
+desc.textContent=description;
+let contactButton=document.createElement("button");
+contactButton.textContent="Contact Seller";
+contactButton.onclick=()=>alert("Contact: "+phone);
+card.append(title,details,desc,contactButton);
+document.getElementById("newBooks").appendChild(card);
+this.reset();
+alert("Book added successfully!");
+});
+
+document.getElementById("audioFile").addEventListener("change",function(){
+if(this.files[0]){
+document.getElementById("player").src=
+URL.createObjectURL(this.files[0]);
+}
+});
+
+document.getElementById("register").addEventListener("submit",function(e){
+e.preventDefault();
+let user={
+name:document.getElementById("username").value,
+phone:document.getElementById("regphone").value,
+email:document.getElementById("email").value,
+password:document.getElementById("password").value
+};
+localStorage.setItem("booksUser",JSON.stringify(user));
+alert("Registration successful!");
+this.reset();
+});
+
+document.getElementById("login").addEventListener("submit",function(e){
+e.preventDefault();
+let user=JSON.parse(localStorage.getItem("booksUser"));
+let id=document.getElementById("loginid").value;
+let pass=document.getElementById("loginpass").value;
+if(user && (id===user.phone||id===user.email)&&pass===user.password){
+document.getElementById("status").innerText="Welcome "+user.name+"!";
+}else{
+alert("Invalid login. Please register first.");
+}
+});
+</script>
+</body>
+</html>
+```
